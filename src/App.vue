@@ -5,6 +5,7 @@
 <template>
   <header>
     <h1>This is my first VueJs project!</h1>
+    <h1>This is my first VueJs project!</h1>
   </header>
 </template>
 
