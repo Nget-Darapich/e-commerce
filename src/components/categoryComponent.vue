@@ -1,62 +1,68 @@
 <template>
   <div class="category-component" :style="{ backgroundColor: category.color }">
-        <img :src="category.img" :alt="category.name" class="category-image">
-        <div class="category-info">
-            <h3>{{ category.name }}</h3>
-            <p>{{ category.productCount }} items</p>
-        </div>
+    <img :src="getBackendImageUrl(category.image)" :alt="category.name" class="category-image" />
+    <div class="category-info">
+      <h3>{{ category.name }}</h3>
+      <p>{{ category.productCount }} items</p>
     </div>
+  </div>
 </template>
 <script lang="ts">
 export default {
-    name: 'CategoryComponent',
-    props: {
-        category: {
-            type: Object,
-            required: true,
-        }
-    }
+  name: 'CategoryComponent',
+  props: {
+    category: {
+      type: Object,
+      required: true,
+    },
+  },
+  methods: {
+    getBackendImageUrl(relativePath) {
+      // Construct the full URL pointing to your backend server
+      return `http://localhost:3000/${relativePath}`
+    },
+  },
 }
 </script>
 <style scoped>
 .category-component {
-    width: 120px;
-    height: 145px;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-    transition: transform 0.2s;
+  width: 120px;
+  height: 145px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s;
 }
 
 .category-component:hover {
-    transform: translateY(-5px);
+  transform: translateY(-5px);
 }
 
 .category-image {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
-    margin-bottom: 10px;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 10px;
 }
 
 .category-info {
-    text-align: center;
+  text-align: center;
 }
 
 .category-info h3 {
-    font-size: 14px;
-    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    margin: 0 0 5px 0;
+  font-size: 14px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  margin: 0 0 5px 0;
 }
 
 .category-info p {
-    font-size: 12px;
-    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    color: #B6B6B6;
-    margin: 0;
+  font-size: 12px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: #b6b6b6;
+  margin: 0;
 }
 </style>

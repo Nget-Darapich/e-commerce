@@ -1,5 +1,5 @@
 <template>
-    <button class="custom-button" :style="{ backgroundColor: promotion.btnColor}">
+    <button class="custom-button" :style="{ backgroundColor: promotion.buttonColor}">
         <div class="button-content">
             <p>Shop Now</p>
             <span>→</span>
