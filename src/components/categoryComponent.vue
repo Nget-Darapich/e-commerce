@@ -17,8 +17,7 @@ export default {
     },
   },
   methods: {
-    getBackendImageUrl(relativePath) {
-      // Construct the full URL pointing to your backend server
+    getBackendImageUrl(relativePath: string) {
       return `http://localhost:3000/${relativePath}`
     },
   },
