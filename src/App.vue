@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Groups menu (uses store groups when no tabs prop passed) -->
-    <MenuComponent title="Featured Categories" />
+    <MenuComponent storeKey="category" title="Featured Categories"/>
 
     <!-- Show/hide categories grid based on data -->
     <div v-show="productStore.categories.length > 0" class="categories-grid">
@@ -22,8 +22,7 @@
     </div>
 
     <!-- Popular products menu (prop-driven tabs) -->
-    <MenuComponent title="Popular Products"
-    />
+    <MenuComponent storeKey="product" titile="Popular Products" />
 
     <!-- Products grid -->
     <div class="products-grid" v-show="filteredProducts.length > 0">
@@ -56,11 +55,11 @@ export default {
     const productStore = useProductStore()
 
     const filteredCategories = computed(() => {
-      return productStore.getCategoriesByGroup(productStore.selectedGroup)
+      return productStore.getCategoriesByGroup(productStore.selectedCategoryGroup)
     })
 
     const filteredProducts = computed(() => {
-      return productStore.getProductsByGroup(productStore.selectedGroup)
+      return productStore.getProductsByGroup(productStore.selectedProductGroup)
     }) 
 
     const onAddToCart = (product: Product) => {

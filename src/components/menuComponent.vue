@@ -6,7 +6,7 @@
         v-for="tab in menuTabs"
         :key="tab"
         @click="selectTab(tab)"
-        :class="{ 'active': isActive(tab) }"
+        :class="{ active: isActive(tab) }"
       >
         {{ tab }}
       </li>
@@ -23,21 +23,25 @@ export default defineComponent({
   props: {
     title: {
       type: String,
-      required: false
+      required: false,
     },
     tabs: {
       type: Array as () => string[] | null,
       required: false,
-      default: null
+      default: null,
     },
     activeTab: {
       type: String,
       required: false,
-      default: ''
-    }
+      default: '',
+    },
+    storeKey: {
+      type: String as () => 'category' | 'product',
+      required: false,
+      default: 'category',
+    },
   },
-  emits: ['tab-change'],
-  setup(props, { emit }) {
+  setup(props) {
     const productStore = useProductStore()
 
     const groupNames = computed(() => {
@@ -48,27 +52,21 @@ export default defineComponent({
         return ['All', ...(groups as unknown as string[])]
       }
 
-      return ['All', ...(groups as Group[]).map(g => g.name)]
+      return ['All', ...(groups as Group[]).map((g) => g.name)]
     })
 
     const menuTabs = computed(() => {
-      return (props.tabs && props.tabs.length > 0) ? props.tabs : groupNames.value
+      return props.tabs && props.tabs.length > 0 ? props.tabs : groupNames.value
     })
 
-    const selectTab = (tabName: string) => {
-      if (props.tabs && props.tabs.length > 0) {
-        emit('tab-change', tabName)
-      } else {
-        productStore.setSelectedGroup(tabName)
-        emit('tab-change', tabName)
-      }
+    const isActive = (tabName: string) => {
+      if (props.storeKey === 'category') return productStore.selectedCategoryGroup === tabName
+      return productStore.selectedProductGroup === tabName
     }
 
-    const isActive = (tabName: string) => {
-      if (props.tabs && props.tabs.length > 0) {
-        return props.activeTab === tabName
-      }
-      return productStore.selectedGroup === tabName
+    const selectTab = (tabName: string) => {
+      if (props.storeKey === 'category') productStore.selectedCategoryGroup = tabName
+      else productStore.selectedProductGroup = tabName
     }
 
     return {
@@ -76,9 +74,9 @@ export default defineComponent({
       groupNames,
       menuTabs,
       selectTab,
-      isActive
+      isActive,
     }
-  }
+  },
 })
 </script>
 
@@ -115,7 +113,9 @@ export default defineComponent({
   border-radius: 20px;
   cursor: pointer;
   font-weight: 500;
-  transition: background-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .menu-list li:hover {

@@ -44,7 +44,8 @@ export const useProductStore = defineStore('product', {
     promotions: [] as Promotion[],
     categories: [] as Category[],
     products: [] as Product[],
-    selectedGroup: 'All' as string, 
+    selectedCategoryGroup: 'All',
+    selectedProductGroup: 'All',
   }),
 
   getters: {
@@ -53,7 +54,7 @@ export const useProductStore = defineStore('product', {
         if (groupName === 'All') {
           return state.categories
         }
-        return state.categories.filter(category => category.group === groupName)
+        return state.categories.filter((category) => category.group === groupName)
       }
     },
 
@@ -62,19 +63,19 @@ export const useProductStore = defineStore('product', {
         if (groupName === 'All') {
           return state.products
         }
-        return state.products.filter(product => product.group === groupName)
+        return state.products.filter((product) => product.group === groupName)
       }
     },
 
     getProductsByCategory: (state) => {
       return (categoryId: number) => {
-        return state.products.filter(product => product.categoryId === categoryId)
+        return state.products.filter((product) => product.categoryId === categoryId)
       }
     },
 
     getPopularProducts: (state) => {
-      return state.products.filter(product => product.countSold > 10)
-    }
+      return state.products.filter((product) => product.countSold > 10)
+    },
   },
 
   actions: {
@@ -90,8 +91,11 @@ export const useProductStore = defineStore('product', {
     setProducts(products: Product[]) {
       this.products = products
     },
-    setSelectedGroup(groupName: string) { 
-      this.selectedGroup = groupName
+    setSelectedCategoryGroup(groupName: string) {
+      this.selectedCategoryGroup = groupName
+    },
+    setSelectedProductGroup(groupName: string) {
+      this.selectedProductGroup = groupName
     },
   },
 })
