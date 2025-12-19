@@ -94,8 +94,6 @@ export default defineComponent({
   margin-right: 43px;
   border-radius: 5px;
   padding: 15px 0;
-  background-color: #f9f9f9;
-  border-bottom: 1px solid #eee;
 }
 
 .menu-list {
