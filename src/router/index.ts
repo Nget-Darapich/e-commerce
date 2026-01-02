@@ -8,12 +8,17 @@ const router = createRouter({
       name: 'app',
       component: () => import('@/layouts/AppLayout.vue'),
       children: [
-        { path: '', name: 'home', component: () => import('@/views/HomeView.vue') },
+        { path: '', 
+          name: 'home', 
+          component: () => import('@/views/HomeView.vue') 
+
+        },
         {
           // path: "/categories/:categoryId",
-          path: '/categories',
+          path: '/categories/:categoryId',
           name: 'category',
           component: () => import('@/views/CategoryView.vue'),
+          props: true,
         },
         {
           // path: "/products/:productId",

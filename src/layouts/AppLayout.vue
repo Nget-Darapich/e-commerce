@@ -7,6 +7,6 @@
   </main>
 </template>
 <script setup lang="ts">
-import HeaderComponent from '@/components/HeaderComponent.vue';
+import HeaderComponent from '@/components/headerComponent.vue';
 
 </script>

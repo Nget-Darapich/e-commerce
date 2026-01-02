@@ -85,7 +85,7 @@
 </template>
 
 <script setup lang="ts">
-import SearchBoxComponent from './SearchBoxComponent.vue';
+import SearchBoxComponent from './searchBoxComponent.vue';
 </script>
 
 <style scoped>

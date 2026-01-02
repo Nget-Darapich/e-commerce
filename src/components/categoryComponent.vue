@@ -1,11 +1,11 @@
 <template>
-  <div class="category-component" :style="{ backgroundColor: category.color }">
+  <router-link class="category-component" :to="`/categories/${category.id}`">
     <img :src="getBackendImageUrl(category.image)" :alt="category.name" class="category-image" />
     <div class="category-info">
       <h3>{{ category.name }}</h3>
       <p>{{ category.productCount }} items</p>
     </div>
-  </div>
+  </router-link>
 </template>
 <script lang="ts">
 export default {
@@ -25,6 +25,7 @@ export default {
 </script>
 <style scoped>
 .category-component {
+  background-color: v-bind('category.color');
   width: 120px;
   height: 145px;
   padding: 20px;
@@ -35,6 +36,8 @@ export default {
   align-items: center;
   cursor: pointer;
   transition: transform 0.2s;
+  text-decoration: none;
+  color: inherit;
 }
 
 .category-component:hover {
